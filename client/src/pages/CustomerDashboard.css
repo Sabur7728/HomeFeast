@@ -1,0 +1,467 @@
+
+.customer-page {
+  min-height: 100vh;
+  background: #f7fcf9;
+  color: #203b2c;
+  font-family: Arial, sans-serif;
+}
+
+.customer-hero {
+  padding: 65px 7%;
+  background: linear-gradient(120deg, #fff0e7, #fff6f0);
+}
+
+.customer-hero .eyebrow {
+  color: #e97c3d;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.customer-hero h1 {
+  max-width: 750px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.15;
+}
+
+.customer-hero h1 span {
+  display: block;
+  color: #ed8244;
+}
+
+.customer-hero > p:not(.eyebrow) {
+  max-width: 650px;
+  color: #6d8678;
+  line-height: 1.8;
+}
+
+.customer-page button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #ed8244;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.customer-page button:hover {
+  background: #d96e30;
+}
+
+.customer-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.food-explorer {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 45px 25px 70px;
+}
+
+.customer-tabs,
+.food-category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.customer-tabs button[aria-pressed="true"] {
+  background: #bd5f28;
+}
+
+.food-category-buttons button {
+  background: #fff;
+  color: #c9652b;
+  border: 1px solid #f0bd9f;
+}
+
+.food-category-buttons button:hover {
+  background: #fff0e7;
+}
+
+.food-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 22px 0 30px;
+}
+
+.food-filters input,
+.food-filters select,
+.customer-modal input,
+.customer-modal select,
+.customer-modal textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dcebe3;
+  border-radius: 9px;
+  background: white;
+  color: #203b2c;
+  font: inherit;
+}
+
+.food-filters input:focus,
+.food-filters select:focus,
+.customer-modal input:focus,
+.customer-modal select:focus,
+.customer-modal textarea:focus {
+  outline: 2px solid #f2a97e;
+  outline-offset: 1px;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.food-card {
+  overflow: hidden;
+  border: 1px solid #eaeeec;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(32, 40, 59, 0.05);
+}
+
+.food-image {
+  display: block;
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+  background: #f1f4f2;
+}
+
+.food-image-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+}
+
+.food-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+}
+
+.food-card-content h3,
+.food-card-content p {
+  margin: 0;
+}
+
+.food-card-content h3 {
+  font-size: 21px;
+}
+
+.food-card-content p {
+  color: #6d8678;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.food-card-content strong {
+  color: #df7537;
+  font-size: 24px;
+}
+
+.food-type-label {
+  color: #168347;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.food-card-content a {
+  color: #c9652b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.food-card-content a:hover {
+  text-decoration: underline;
+}
+
+.food-card-content button {
+  width: 100%;
+}
+
+.empty-food-state {
+  padding: 30px;
+  border: 1px dashed #d9e0dc;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty-food-state p {
+  color: #6d8678;
+  line-height: 1.7;
+}
+
+.history-card {
+  margin: 16px 0;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  border: 1px solid #eaeeec;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.history-card h3 {
+  margin-top: 0;
+}
+
+.history-card p {
+  line-height: 1.5;
+}
+
+.success-message,
+.error-message {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.success-message {
+  background: #e8f8ef;
+  color: #176b3d;
+}
+
+.error-message {
+  background: #fff0ef;
+  color: #a42c25;
+}
+
+.customer-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.customer-modal {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 25px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.customer-modal form {
+  display: grid;
+  gap: 12px;
+}
+
+.customer-modal label {
+  font-weight: 700;
+}
+
+.customer-modal textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.customer-modal .modal-close {
+  display: block;
+  margin-left: auto;
+  background: #eef5f1;
+  color: #203b2c;
+}
+
+.cook-filter-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff0e7;
+  color: #8a4117;
+}
+
+.cook-filter-chip button {
+  padding: 6px 12px;
+  background: #fff;
+  color: #c9652b;
+  border: 1px solid #f0bd9f;
+}
+
+.customer-page .status-note {
+  margin: 4px 0 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f4fbf7;
+  color: #48584f;
+}
+
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.customer-page .history-actions .secondary-button {
+  background: #fff;
+  color: #c9652b;
+  border: 1px solid #f0bd9f;
+}
+
+.customer-page .history-actions .secondary-button:hover {
+  background: #fff0e7;
+}
+
+.my-review {
+  color: #e06d2b;
+  font-weight: 700;
+}
+
+.confirmation-card {
+  margin: 16px 0;
+  padding: 18px 20px;
+  border: 1px solid #b8e6cd;
+  border-radius: 14px;
+  background: #effaf4;
+  color: #176b3d;
+}
+
+.confirmation-card h3 {
+  margin: 0 0 8px;
+}
+
+.confirmation-card p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.admin-response {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eefff6;
+  color: #1d7a47;
+}
+
+.modal-hint {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff7e6;
+  color: #8a3300;
+}
+
+.star-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.customer-page .star-picker button {
+  padding: 4px 8px;
+  font-size: 30px;
+  line-height: 1;
+  background: transparent;
+}
+
+.customer-page .star-picker .star-on {
+  color: #f2a100;
+}
+
+.customer-page .star-picker .star-off {
+  color: #ccd6d1;
+}
+
+.customer-page .star-picker button:hover {
+  background: #fff7e6;
+}
+
+@media (max-width: 700px) {
+  .customer-hero {
+    padding: 40px 6%;
+  }
+
+  .food-explorer {
+    padding: 28px 15px 50px;
+  }
+
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-tabs button {
+    flex: 1;
+  }
+}
+
+/* PAYMENT METHOD */
+
+.payment-method-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.payment-method-section h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #203b2c;
+}
+
+.customer-modal .payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  border: 2px solid #dcebe3;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.customer-modal .payment-option:has(input:checked) {
+  border-color: #ed8244;
+  background: #fff5ef;
+}
+
+.customer-modal .payment-option input[type="radio"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #ed8244;
+  flex-shrink: 0;
+}
+
+.payment-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.payment-option strong {
+  color: #203b2c;
+}
+
+.payment-option small {
+  color: #6d8678;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.service-filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 16px; }
+.service-filter-tabs button {
+  padding: 10px 20px; border-radius: 999px; cursor: pointer; font-weight: 700;
+  background: #fff !important; color: #0f5a37 !important; border: 1.5px solid #dce9e0 !important; box-shadow: none !important;
+}
+.service-filter-tabs button.active { background: #d93a00 !important; color: #fff !important; border-color: #d93a00 !important; }

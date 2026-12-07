@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | HomeFeast</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">🍲 HomeFeast</a>
+    <form action="/auth/logout" method="POST">
+      <button class="btn btn-outline" type="submit">Logout</button>
+    </form>
+  </nav>
+
+  <main class="container">
+    <section class="welcome">
+      <p class="eyebrow">CUSTOMER DASHBOARD</p>
+      <h1>Welcome, <%= userName %>!</h1>
+      <p>Find fresh homemade meals for your daily routine.</p>
+      <a href="/" class="btn">Explore HomeFeast</a>
+    </section>
+
+    <h2>Your HomeFeast</h2>
+
+    <section class="dashboard-grid">
+      <article class="dashboard-card">
+        <div class="card-icon">🍱</div>
+        <h3>Explore Meals</h3>
+        <p>Discover homemade meals prepared by local cooks.</p>
+        <span class="status">Coming next</span>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">📅</div>
+        <h3>My Subscriptions</h3>
+        <p>Manage your daily, weekly and monthly meal plans.</p>
+        <span class="status">Coming next</span>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🛍️</div>
+        <h3>My Orders</h3>
+        <p>Track your food orders and delivery status.</p>
+        <span class="status">Coming next</span>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">⭐</div>
+        <h3>My Reviews</h3>
+        <p>Share feedback about meals and home cooks.</p>
+        <span class="status">Coming next</span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

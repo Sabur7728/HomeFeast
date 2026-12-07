@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" role="img" aria-label="Catering buffet with chafing dishes">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde9cf"/><stop offset="1" stop-color="#f7cf9f"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".5" stop-color="#c3cbd0"/><stop offset="1" stop-color="#8c979e"/></linearGradient>
+</defs>
+<rect width="500" height="400" fill="url(#wall)"/>
+<rect x="30" y="30" width="130" height="150" rx="6" fill="#cfe6f2" stroke="#fff" stroke-width="8"/>
+<path d="M95 30v150M30 105h130" stroke="#fff" stroke-width="6"/>
+<circle cx="420" cy="70" r="46" fill="#fff6e6" opacity=".8"/>
+<path d="M395 70h50M420 45v50" stroke="#f0b24a" stroke-width="3" opacity=".6"/>
+<rect x="0" y="250" width="500" height="150" fill="#fff"/>
+<rect x="0" y="250" width="500" height="22" fill="#e9e1d6"/>
+<path d="M0 272h500v22H0z" fill="#f4eee5"/>
+<g>
+<g transform="translate(40 150)">
+<rect x="0" y="86" width="130" height="14" rx="4" fill="url(#steel)"/>
+<path d="M-6 86L6 40h118l12 46z" fill="url(#steel)"/>
+<ellipse cx="65" cy="40" rx="62" ry="14" fill="#a9b3b9"/>
+<ellipse cx="65" cy="38" rx="56" ry="11" fill="#e8742a"/>
+<circle cx="40" cy="36" r="5" fill="#f6a35c"/><circle cx="62" cy="40" r="5" fill="#c9561b"/><circle cx="86" cy="36" r="5" fill="#f6a35c"/>
+<path d="M30 100v14M100 100v14" stroke="#7b868d" stroke-width="6"/>
+<path d="M58 118c-6-8 6-10 0-20 10 4 12 12 6 20z" fill="#ff9a2e"/>
+</g>
+<g transform="translate(185 140)">
+<rect x="0" y="96" width="130" height="14" rx="4" fill="url(#steel)"/>
+<path d="M-6 96L6 48h118l12 48z" fill="url(#steel)"/>
+<ellipse cx="65" cy="48" rx="62" ry="14" fill="#a9b3b9"/>
+<ellipse cx="65" cy="46" rx="56" ry="11" fill="#f6d35b"/>
+<circle cx="40" cy="44" r="4" fill="#fff3b0"/><circle cx="64" cy="48" r="4" fill="#fff3b0"/><circle cx="88" cy="44" r="4" fill="#e8b92f"/>
+<path d="M30 110v14M100 110v14" stroke="#7b868d" stroke-width="6"/>
+<path d="M58 128c-6-8 6-10 0-20 10 4 12 12 6 20z" fill="#ff9a2e"/>
+<path d="M50 30c-8-10 8-14 0-26M80 30c-8-10 8-14 0-26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</g>
+<g transform="translate(330 150)">
+<rect x="0" y="86" width="130" height="14" rx="4" fill="url(#steel)"/>
+<path d="M-6 86L6 40h118l12 46z" fill="url(#steel)"/>
+<ellipse cx="65" cy="40" rx="62" ry="14" fill="#a9b3b9"/>
+<ellipse cx="65" cy="38" rx="56" ry="11" fill="#4c9a3e"/>
+<circle cx="40" cy="36" r="5" fill="#e8742a"/><circle cx="64" cy="40" r="5" fill="#f6d35b"/><circle cx="88" cy="36" r="5" fill="#e8742a"/>
+<path d="M30 100v14M100 100v14" stroke="#7b868d" stroke-width="6"/>
+<path d="M58 118c-6-8 6-10 0-20 10 4 12 12 6 20z" fill="#ff9a2e"/>
+</g>
+</g>
+<g transform="translate(60 300)">
+<circle cx="30" cy="30" r="26" fill="#fff" stroke="#dcd3c6" stroke-width="3"/><circle cx="30" cy="30" r="15" fill="#f1ebe1"/>
+<circle cx="120" cy="34" r="26" fill="#fff" stroke="#dcd3c6" stroke-width="3"/><circle cx="120" cy="34" r="15" fill="#f1ebe1"/>
+<circle cx="210" cy="30" r="26" fill="#fff" stroke="#dcd3c6" stroke-width="3"/><circle cx="210" cy="30" r="15" fill="#f1ebe1"/>
+<circle cx="300" cy="34" r="26" fill="#fff" stroke="#dcd3c6" stroke-width="3"/><circle cx="300" cy="34" r="15" fill="#f1ebe1"/>
+</g>
+</svg>

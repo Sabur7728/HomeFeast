@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cook Dashboard | HomeFeast</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">🍲 HomeFeast</a>
+    <form action="/auth/logout" method="POST">
+      <button class="btn btn-outline" type="submit">Logout</button>
+    </form>
+  </nav>
+
+  <main class="container">
+    <section class="welcome">
+      <p class="eyebrow">HOME COOK DASHBOARD</p>
+      <h1>Welcome, <%= userName %>!</h1>
+      <p>Manage your kitchen and homemade food business.</p>
+
+      <% if (cook && cook.verificationStatus === "approved") { %>
+        <span class="badge badge-approved">Kitchen approved</span>
+      <% } else if (cook && cook.verificationStatus === "rejected") { %>
+        <span class="badge badge-rejected">Kitchen verification rejected</span>
+      <% } else { %>
+        <span class="badge badge-pending">Verification pending</span>
+      <% } %>
+    </section>
+
+    <h2>Your Kitchen</h2>
+
+    <section class="dashboard-grid">
+      <article class="dashboard-card">
+        <div class="card-icon">👨‍🍳</div>
+        <h3>Kitchen Profile</h3>
+        <% if (cook) { %>
+          <p><strong><%= cook.kitchenName %></strong></p>
+          <p><%= cook.city %></p>
+        <% } else { %>
+          <p>Your kitchen profile could not be found.</p>
+        <% } %>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🍛</div>
+        <h3>Manage Food Menu</h3>
+        <p>Add meal names, prices and food descriptions.</p>
+        <span class="status">Coming next</span>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">📦</div>
+        <h3>Customer Orders</h3>
+        <p>View orders and update their preparation status.</p>
+        <span class="status">Coming next</span>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">📊</div>
+        <h3>Business Overview</h3>
+        <p>Review your orders and food business performance.</p>
+        <span class="status">Coming next</span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

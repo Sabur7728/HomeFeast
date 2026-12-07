@@ -1,0 +1,349 @@
+/* =========================================================
+   HomeFeast theme — orange (action) + green (structure)
+   Loaded last so it refines every page without rewrites.
+   ========================================================= */
+
+:root {
+  --hf-orange: #f26b1d;
+  --hf-orange-d: #d4540a;
+  --hf-orange-t: #fff1e7;
+  --hf-green: #1b7a4b;
+  --hf-green-d: #0f5a37;
+  --hf-green-t: #e7f5ec;
+  --hf-ink: #16301f;
+  --hf-muted: #5d7266;
+  --hf-line: #dce9e0;
+  --hf-bg: #f5faf6;
+  --hf-card: #ffffff;
+  --hf-radius: 16px;
+  --hf-radius-sm: 10px;
+  --hf-shadow: 0 1px 2px rgba(15, 90, 55, 0.06), 0 8px 24px rgba(15, 90, 55, 0.07);
+  --hf-shadow-lg: 0 18px 50px rgba(15, 90, 55, 0.16);
+  --hf-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --hf-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --hf-display: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+
+body,
+.customer-page,
+.cook-dashboard,
+.admin-dashboard,
+.homefeast-home {
+  font-family: var(--hf-font);
+  color: var(--hf-ink);
+  background: var(--hf-bg);
+}
+
+h1, h2, h3, h4,
+.site-logo,
+.customer-hero h1,
+.homefeast-hero h1 {
+  font-family: var(--hf-display);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- smooth interactions ---------- */
+button,
+a,
+input,
+select,
+textarea,
+.food-card,
+.history-card,
+.home-login-card,
+.reco-card {
+  transition:
+    background-color 0.2s var(--hf-ease),
+    border-color 0.2s var(--hf-ease),
+    color 0.2s var(--hf-ease),
+    box-shadow 0.25s var(--hf-ease),
+    transform 0.2s var(--hf-ease),
+    opacity 0.2s var(--hf-ease);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(242, 107, 29, 0.45);
+  outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--hf-orange) !important;
+  box-shadow: 0 0 0 4px rgba(242, 107, 29, 0.14);
+}
+
+input, select, textarea {
+  border-radius: var(--hf-radius-sm);
+}
+
+/* ---------- buttons: orange = action ---------- */
+.customer-page button,
+.cook-dashboard button,
+.admin-dashboard button,
+.auth-card button[type="submit"],
+.site-nav-button,
+.home-explore-button {
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--hf-orange);
+  color: #fff;
+  box-shadow: 0 2px 0 rgba(212, 84, 10, 0.35);
+}
+
+.customer-page button:hover,
+.cook-dashboard button:hover,
+.admin-dashboard button:hover,
+.site-nav-button:hover,
+.home-explore-button:hover {
+  background: var(--hf-orange-d);
+  transform: translateY(-1px);
+}
+
+.customer-page button:active,
+.cook-dashboard button:active,
+.admin-dashboard button:active { transform: translateY(0) scale(0.98); }
+
+/* secondary look for tabs and category chips: green outline */
+.customer-tabs button,
+.food-category-buttons button {
+  background: #fff;
+  color: var(--hf-green-d);
+  border: 1.5px solid var(--hf-line);
+  box-shadow: none;
+}
+
+.customer-tabs button:hover,
+.food-category-buttons button:hover {
+  background: var(--hf-green-t);
+  border-color: var(--hf-green);
+}
+
+.customer-tabs button[aria-pressed="true"] {
+  background: var(--hf-green);
+  border-color: var(--hf-green);
+  color: #fff;
+}
+
+.customer-tabs {
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.customer-tabs::-webkit-scrollbar { display: none; }
+.customer-tabs button { white-space: nowrap; }
+
+/* ---------- header ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--hf-line);
+}
+
+.site-nav { min-height: 70px; }
+
+.site-logo {
+  color: var(--hf-green-d);
+  font-weight: 700;
+}
+
+.site-nav-links a:not(.site-nav-button) {
+  color: var(--hf-ink);
+  position: relative;
+  font-weight: 500;
+}
+
+.site-nav-links a:not(.site-nav-button)::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: var(--hf-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--hf-ease);
+}
+.site-nav-links a:not(.site-nav-button):hover::after { transform: scaleX(1); }
+
+.site-footer {
+  background: var(--hf-green-d);
+  color: #d6eadd;
+}
+.site-footer .site-logo { color: #fff; }
+
+/* ---------- cards ---------- */
+.food-card,
+.history-card,
+.home-login-card {
+  background: var(--hf-card);
+  border: 1px solid var(--hf-line);
+  border-radius: var(--hf-radius);
+  box-shadow: var(--hf-shadow);
+  overflow: hidden;
+}
+
+.food-card:hover,
+.home-login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hf-shadow-lg);
+}
+
+.food-image { transition: transform 0.5s var(--hf-ease); }
+.food-card:hover .food-image { transform: scale(1.04); }
+
+.food-type-label {
+  color: var(--hf-green);
+  font-weight: 600;
+}
+
+.food-card strong { color: var(--hf-orange-d); font-size: 1.15rem; }
+
+/* ---------- customer hero ---------- */
+.customer-hero {
+  background:
+    radial-gradient(900px 300px at 85% -10%, rgba(242, 107, 29, 0.18), transparent 60%),
+    radial-gradient(700px 300px at 0% 110%, rgba(27, 122, 75, 0.16), transparent 60%),
+    #fff;
+  border-bottom: 1px solid var(--hf-line);
+  padding: 56px 7% 48px;
+}
+.customer-hero .eyebrow { color: var(--hf-green); letter-spacing: 0.14em; font-weight: 700; }
+.customer-hero h1 span { color: var(--hf-orange); }
+
+/* ---------- messages ---------- */
+.success-message,
+.cook-alert-success {
+  background: var(--hf-green-t);
+  border: 1px solid #b9e0c8;
+  color: var(--hf-green-d);
+  border-radius: var(--hf-radius-sm);
+  padding: 12px 16px;
+}
+.confirmation-card {
+  background: var(--hf-green-t);
+  border: 1px solid #b9e0c8;
+  border-left: 5px solid var(--hf-green);
+  border-radius: var(--hf-radius);
+}
+
+/* ---------- modals: animate in because the person opened them ---------- */
+.customer-modal-backdrop {
+  background: rgba(10, 40, 25, 0.45);
+  backdrop-filter: blur(3px);
+  animation: hf-fade 0.2s var(--hf-ease);
+}
+.customer-modal {
+  border-radius: 20px;
+  animation: hf-pop 0.28s var(--hf-ease);
+}
+.modal-close { background: var(--hf-green-t) !important; color: var(--hf-green-d) !important; box-shadow: none !important; }
+
+@keyframes hf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hf-pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+/* ---------- new customer widgets ---------- */
+.food-nutrition {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.food-nutrition span {
+  background: var(--hf-green-t);
+  color: var(--hf-green-d);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.food-nutrition span:first-child { background: var(--hf-orange-t); color: var(--hf-orange-d); }
+.food-custom-tag { color: var(--hf-orange-d); font-size: 0.85rem; font-weight: 600; margin: 4px 0; }
+.order-custom { margin: 4px 0 8px; padding-left: 18px; color: var(--hf-muted); font-size: 0.9rem; }
+
+.custom-options {
+  border: 1.5px solid var(--hf-line);
+  border-radius: var(--hf-radius-sm);
+  padding: 10px 14px 12px;
+  margin: 12px 0;
+}
+.custom-options legend { padding: 0 6px; font-weight: 600; color: var(--hf-green-d); }
+.custom-option { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; }
+.custom-option input { width: 18px; height: 18px; accent-color: var(--hf-orange); }
+.custom-option span { flex: 1; }
+.custom-option small { color: var(--hf-orange-d); font-weight: 600; }
+
+.cart-fab {
+  position: fixed !important;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 60px; height: 60px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 26px;
+  box-shadow: 0 10px 28px rgba(212, 84, 10, 0.45) !important;
+}
+.cart-fab b {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: 999px;
+  background: var(--hf-green); color: #fff;
+  font-size: 0.8rem; line-height: 24px; text-align: center;
+  border: 2px solid #fff;
+}
+
+/* ---------- cook / admin dashboards pick up the same palette ---------- */
+.cook-dashboard-header,
+.admin-header {
+  background: linear-gradient(120deg, var(--hf-green-d), var(--hf-green));
+  color: #fff;
+  border-radius: var(--hf-radius);
+}
+.cook-eyebrow { color: #ffd9c2 !important; }
+.cook-stat-card, .cook-section, .admin-card {
+  border-radius: var(--hf-radius);
+  border: 1px solid var(--hf-line);
+  box-shadow: var(--hf-shadow);
+}
+.cook-form-subtitle { margin: 18px 0 6px; color: var(--hf-green-d); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .customer-hero { padding: 38px 6% 32px; }
+  .food-explorer { padding: 28px 16px 90px; }
+  .site-nav { padding: 0 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.site-install {
+  border: 1.5px solid var(--hf-green);
+  background: transparent;
+  color: var(--hf-green-d);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.site-install:hover { background: var(--hf-green-t); }
+
+.site-footer p { color: #cfe6d8 !important; }
+
+/* secondary action on food cards */
+.food-card-content button + button {
+  background: #fff;
+  color: var(--hf-green-d);
+  border: 1.5px solid var(--hf-green);
+  box-shadow: none;
+  margin-top: 8px;
+}
+.food-card-content button + button:hover { background: var(--hf-green-t); }
+.food-card-content > button { width: 100%; margin-top: 10px; }

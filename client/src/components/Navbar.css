@@ -1,0 +1,51 @@
+.hf-header {
+  position: sticky; top: 0; z-index: 100;
+  background: linear-gradient(180deg, #0a7d1c 0%, #0b8a1f 100%) !important;
+  border-bottom: none !important;
+  box-shadow: 0 4px 18px rgba(5, 70, 15, 0.25);
+}
+.hf-header-inner {
+  max-width: 1440px; margin: 0 auto; padding: 14px 4%;
+  display: flex; align-items: center; gap: 22px;
+}
+.hf-brand {
+  display: flex; align-items: center; gap: 10px; color: #fff !important;
+  font-family: var(--hf-display); font-size: 1.6rem; font-weight: 700; white-space: nowrap;
+}
+.hf-brand b { color: #ffd2b5; font-weight: 700; }
+.hf-brand-img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; background: #fff; }
+.hf-header-body { display: flex; align-items: center; gap: 18px; flex: 1; justify-content: flex-end; }
+.hf-search { display: flex; gap: 10px; flex: 1; max-width: 760px; }
+.hf-field {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  background: #fff; border-radius: 10px; padding: 0 12px; min-height: 50px; min-width: 0;
+}
+.hf-field input, .hf-field select {
+  width: 100%; border: none !important; outline: none; background: transparent;
+  font-size: 1rem; color: #26362b; min-height: 48px; box-shadow: none !important; cursor: pointer;
+}
+.hf-field input { cursor: text; }
+.hf-field:focus-within { box-shadow: 0 0 0 3px rgba(255, 190, 150, 0.7); }
+.hf-actions { display: flex; gap: 12px; align-items: center; }
+.hf-btn {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 1rem;
+  color: #fff !important; background: transparent; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+.hf-btn:hover { background: #fff; color: #0a7d1c !important; }
+.hf-btn-ghost { border-style: dashed; }
+.hf-burger {
+  display: none; margin-left: auto; background: transparent; color: #fff;
+  border: 1.5px solid rgba(255,255,255,.7); border-radius: 10px; font-size: 1.4rem; padding: 4px 12px; cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .hf-burger { display: block; }
+  .hf-header-inner { flex-wrap: wrap; }
+  .hf-header-body { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 6px; }
+  .hf-header-body.open { display: flex; }
+  .hf-search { flex-direction: column; max-width: none; }
+  .hf-actions { flex-direction: column; align-items: stretch; }
+  .hf-btn { justify-content: center; }
+}
